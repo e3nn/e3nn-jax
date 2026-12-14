@@ -105,7 +105,7 @@ def reduced_tensor_product_basis(
     for i in irreps_dict:
         if i not in f0:
             raise RuntimeError(
-                f"index {i} has an irreps but does not appear in the fomula"
+                f"index {i} has an irreps but does not appear in the formula"
             )
 
     irreps_tuple = tuple(irreps_dict[i] for i in f0)

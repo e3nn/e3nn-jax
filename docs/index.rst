@@ -297,7 +297,7 @@ The irrep index is always the last index.
 
 
 
-Tensor prodcut
+Tensor product
 --------------
 
 Let's create a list of 10 vectors (``1o`` irreps) and a list of 10 ``2e`` irreps and compute their tensor product.

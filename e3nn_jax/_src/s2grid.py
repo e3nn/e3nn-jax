@@ -123,7 +123,7 @@ class SphericalSignal:
         if _perform_checks:
             if len(grid_values.shape) < 2:
                 raise ValueError(
-                    f"Grid values should have atleast 2 axes. Got grid_values of shape {grid_values.shape}."
+                    f"Grid values should have at least 2 axes. Got grid_values of shape {grid_values.shape}."
                 )
 
             if quadrature not in ["soft", "gausslegendre"]:
@@ -981,7 +981,7 @@ def to_s2grid(
           quadrature is a quadrature rule that is exact for polynomials of degree ``2 res_beta - 1``.
 
         The gausslegendre quadrature allows exact integration of spherical harmonics upto a degree l,
-        if res_beta is atleast (l + 3)/2 and res_alpha is atleast l + 1.
+        if res_beta is at least (l + 3)/2 and res_alpha is at least l + 1.
         See https://cbeentjes.github.io/files/Ramblings/QuadratureSphere.pdf for more information on
         quadrature rules for the sphere. In their notation, alpha is theta and beta is phi.
 

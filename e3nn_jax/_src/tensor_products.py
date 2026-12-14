@@ -255,7 +255,7 @@ def tensor_square(
     Args:
         input (IrrepsArray): Input to be squared
         irrep_normalization (str, optional): Irrep normalization, ``"component"`` or ``"norm"``.
-        normalized_input (bool, optional): If True, the input is assumed to be striclty normalized.
+        normalized_input (bool, optional): If True, the input is assumed to be strictly normalized.
             Note that this is different from ``irrep_normalization="norm"`` for which the input is
             of norm 1 in average. Defaults to False.
         regroup_output (bool, optional): If True, the output irreps are regrouped. Defaults to True.

@@ -451,10 +451,10 @@ def _left_right(
 
     assert (
         input1.ndim == 1
-    ), f"input1 is shape {input1.shape}. Execting ndim to be 1. Use jax.vmap to map over input1"
+    ), f"input1 is shape {input1.shape}. Expecting ndim to be 1. Use jax.vmap to map over input1"
     assert (
         input2.ndim == 1
-    ), f"input2 is shape {input2.shape}. Execting ndim to be 1. Use jax.vmap to map over input2"
+    ), f"input2 is shape {input2.shape}. Expecting ndim to be 1. Use jax.vmap to map over input2"
 
     if fused:
         output = _fused_left_right(
