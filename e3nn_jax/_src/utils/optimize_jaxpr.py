@@ -105,7 +105,7 @@ def remove_duplicate_constants(
                     closed_jaxpr.jaxpr = replace_var(closed_jaxpr.jaxpr, old, new)
                     return remove_duplicate_constants(closed_jaxpr)
 
-    # apply reccursively
+    # apply recursively
     closed_jaxpr.jaxpr = closed_jaxpr.jaxpr.replace(
         eqns=[
             eqn.replace(
@@ -158,7 +158,7 @@ def remove_duplicate_equations(
                         jaxpr.eqns.pop(i)
                         return remove_duplicate_equations(jaxpr, skip_first=i - 1)
 
-    # apply reccursively
+    # apply recursively
     jaxpr = jaxpr.replace(
         eqns=[
             eqn.replace(

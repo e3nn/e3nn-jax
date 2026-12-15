@@ -572,7 +572,7 @@ def normal(
 
     Args:
         irreps (Irreps): irreps of the output array
-        key (jax.Array): random key (if not provided, use the hash of the irreps as seed, usefull for debugging)
+        key (jax.Array): random key (if not provided, use the hash of the irreps as seed, useful for debugging)
         leading_shape (tuple of int): shape of the leading dimensions
         normalize (bool): if True, normalize the output array
         normalization (str): normalization of the output array, ``"component"`` or ``"norm"``

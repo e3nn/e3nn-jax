@@ -174,7 +174,7 @@ class IrrepsArray:
             >>> x.chunks[1]
             Array([[2]], dtype=int32)
 
-            The follwing is always true:
+            The following is always true:
 
             >>> all(e.shape == x.shape[:-1] + (mul, ir.dim) for (mul, ir), e in zip(x.irreps, x.chunks))
             True

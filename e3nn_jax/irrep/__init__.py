@@ -16,7 +16,7 @@ from e3nn_jax import Irrep
 
 
 def __getattr__(name: str):
-    r"""Creates an Irreps obeject by reflection.
+    r"""Creates an Irreps object by reflection.
 
     Args:
         name (str): the o3 object name prefixed by l. Examples: ``l1o == Irrep("1o")``

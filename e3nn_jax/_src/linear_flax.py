@@ -23,7 +23,7 @@ class Linear(flax.linen.Module):
     r"""Equivariant Linear Flax module
 
     Args:
-        irreps_out (`Irreps`): output representations, if allowed bu Schur's lemma.
+        irreps_out (`Irreps`): output representations, if allowed by Schur's lemma.
         channel_out (optional int): if specified, the last axis before the irreps
             is assumed to be the channel axis and is mixed with the irreps.
         irreps_in (optional `Irreps`): input representations. If not specified,
