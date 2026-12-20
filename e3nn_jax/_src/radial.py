@@ -19,7 +19,11 @@ def sus(x):
         \end{cases}
 
     """
-    return jnp.where(x > 0.0, jnp.exp(-1.0 / jnp.where(x > 0.0, x, 1.0)), 0.0)
+    # For 0 < x <= 1e-3, exp(-1/x) < 1e-434 rounds to exactly 0 in float32 and float64, so the
+    # cutoff leaves the values unchanged. It keeps 1/x finite, which avoids 0 * inf = NaN in the
+    # derivatives (forward mode, higher orders, and reordered backward passes on GPU).
+    positive = x > 1e-3
+    return jnp.where(positive, jnp.exp(-1.0 / jnp.where(positive, x, 1.0)), 0.0)
 
 
 def soft_envelope(
