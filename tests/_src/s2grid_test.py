@@ -10,6 +10,7 @@ try:
 except ImportError:
     _E3NN_S2FFT_AVAILABLE = False
 
+
 import e3nn_jax as e3nn
 from e3nn_jax._src.s2grid import (
     _irfft,
@@ -19,6 +20,19 @@ from e3nn_jax._src.s2grid import (
     betas_to_spherical_signal,
 )
 from e3nn_jax.utils import assert_output_dtype_matches_input_dtype
+
+
+def _skip_without_s2fft(dtype):
+    if not _E3NN_S2FFT_AVAILABLE:
+        pytest.skip("s2fft not available")
+    # From s2fft 1.6.0 the Wigner-d recursions raise unless jax_enable_x64 is on.
+    if dtype == jnp.float32:
+        from importlib.metadata import version
+
+        from packaging.version import Version
+
+        if Version(version("s2fft")) >= Version("1.6.0"):
+            pytest.skip("s2fft >= 1.6.0 requires jax_enable_x64")
 
 
 @pytest.mark.parametrize(
@@ -430,8 +444,7 @@ def test_sample(keys):
 @pytest.mark.parametrize("p_arg", [-1, 1])
 @pytest.mark.parametrize("dtype", [jnp.float32, jnp.float64])
 def test_to_s2grid_s2fft(seed, lmax, normalization, p_val, p_arg, dtype):
-    if not _E3NN_S2FFT_AVAILABLE:
-        pytest.skip("s2fft not available")
+    _skip_without_s2fft(dtype)
 
     if dtype == jnp.float64:
         jax.config.update("jax_enable_x64", True)
@@ -485,8 +498,7 @@ def test_to_s2grid_s2fft(seed, lmax, normalization, p_val, p_arg, dtype):
 @pytest.mark.parametrize("p_arg", [-1, 1])
 @pytest.mark.parametrize("dtype", [jnp.float32, jnp.float64])
 def test_from_s2grid_s2fft(seed, lmax, normalization, p_val, p_arg, dtype):
-    if not _E3NN_S2FFT_AVAILABLE:
-        pytest.skip("s2fft not available")
+    _skip_without_s2fft(dtype)
 
     if dtype == jnp.float64:
         jax.config.update("jax_enable_x64", True)
@@ -531,8 +543,7 @@ def test_from_s2grid_s2fft(seed, lmax, normalization, p_val, p_arg, dtype):
 @pytest.mark.parametrize("p_arg", [-1, 1])
 @pytest.mark.parametrize("dtype", [jnp.float32, jnp.float64])
 def test_grid_tensor_product(seed, lmax, normalization, p_val, p_arg, dtype):
-    if not _E3NN_S2FFT_AVAILABLE:
-        pytest.skip("s2fft not available")
+    _skip_without_s2fft(dtype)
 
     if dtype == jnp.float64:
         jax.config.update("jax_enable_x64", True)
