@@ -910,7 +910,8 @@ def _from_s2grid_s2fft(
             f"Input signal resolution {sig.grid_resolution} does not match the required resolution {expected_grid_resolution}."
         )
 
-    with jax.ensure_compile_time_eval():
+    # s2fft's precompute makes inf and NaN in entries it never uses (e.g. 2 / sqrt(2 * l) at l = 0).
+    with jax.ensure_compile_time_eval(), jax.debug_nans(False), jax.debug_infs(False):
         precomps = s2fft.generate_precomputes_jax(
             L=lmax + 1, forward=True, sampling="dh"
         )
@@ -1119,7 +1120,12 @@ def _to_s2grid_s2fft(
             c = 1j ** (-l) * A @ r
             coeffs_reshaped = coeffs_reshaped.at[l, lmax - l : lmax + l + 1].set(c)
 
-        with jax.ensure_compile_time_eval():
+        # s2fft's precompute makes inf and NaN in entries it never uses (e.g. 2 / sqrt(2 * l) at l = 0).
+        with (
+            jax.ensure_compile_time_eval(),
+            jax.debug_nans(False),
+            jax.debug_infs(False),
+        ):
             precomps = s2fft.generate_precomputes_jax(
                 L=lmax + 1, forward=False, sampling="dh"
             )

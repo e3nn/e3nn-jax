@@ -43,7 +43,11 @@ def normalspace(n: int) -> jax.Array:
         >>> normalspace(5)
         Array([-0.96742135, -0.4307273 ,  0.        ,  0.43072742,  0.96742165],      dtype=float32)
     """
-    return jnp.sqrt(2) * jsp.erfinv(jnp.linspace(-1.0, 1.0, n + 2)[1:-1])
+    # erfinv evaluates a branch that gives NaN and then discards it. Under ensure_compile_time_eval
+    # (used by normalize_function), jax_debug_nans sees that NaN and raises, although the result
+    # is finite.
+    with jax.debug_nans(False):
+        return jnp.sqrt(2) * jsp.erfinv(jnp.linspace(-1.0, 1.0, n + 2)[1:-1])
 
 
 def normalize_function(phi: Callable[[float], float]) -> Callable[[float], float]:
