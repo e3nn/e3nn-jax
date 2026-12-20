@@ -17,6 +17,21 @@ def test_sus():
     assert np.all(e3nn.sus(x) <= 1.0)
 
 
+@pytest.mark.parametrize("mode", ["rev", "fwd"])
+def test_sus_derivatives_finite_near_zero(mode):
+    diff = jax.grad if mode == "rev" else jax.jacfwd
+    x = jnp.array(
+        [1e-30, 1e-25, 1e-20, 1e-15, 1e-10, 1e-3, 2e-3, 0.0, -1.0], jnp.float32
+    )
+
+    f = e3nn.sus
+    for _ in range(3):
+        f = diff(f)
+        y = jax.vmap(f)(x)
+        assert jnp.all(jnp.isfinite(y))
+        np.testing.assert_array_equal(y, 0.0)
+
+
 @pytest.mark.parametrize("end_zero", [True, False])
 @pytest.mark.parametrize("start_zero", [True, False])
 @pytest.mark.parametrize("basis", ["gaussian", "cosine", "smooth_finite", "fourier"])
