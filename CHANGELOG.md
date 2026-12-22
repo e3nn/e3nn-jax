@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Removed
+- `e3nn_jax._src.utils.optimize_jaxpr` (private, unused). It could no longer be imported with current JAX (`jax.linear_util` and `jax.interpreters.xla.xla_call_p` are gone), and XLA already removes dead code and duplicate computations when compiling.
 
 ## [0.21.0] - 2026-04-01
 ### Changed
