@@ -10,6 +10,25 @@ on:
     - main
 
 jobs:
+  import-check:
+    # Install with only the core dependencies and import every public module, so an
+    # undeclared dependency (e.g. one that used to come in through jax) fails here.
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+    - name: Install e3nn-jax with core dependencies only
+      run: |
+        python -m pip install --upgrade pip
+        pip install .
+    - name: Import every public module
+      working-directory: ${{ runner.temp }}
+      run: |
+        python -c "import e3nn_jax, e3nn_jax.equinox, e3nn_jax.experimental, e3nn_jax.flax, e3nn_jax.haiku, e3nn_jax.irrep, e3nn_jax.legacy, e3nn_jax.perm, e3nn_jax.utils"
+
   build:
 
     runs-on: ubuntu-latest

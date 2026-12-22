@@ -35,6 +35,11 @@ repository="https://github.com/e3nn/e3nn-jax"
 changelog="https://github.com/e3nn/e3nn-jax/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
+# Optional integrations; e3nn_jax.flax, e3nn_jax.haiku and e3nn_jax.equinox are empty without them.
+flax = ["flax"]
+haiku = ["dm-haiku"]
+equinox = ["equinox"]
+s2fft = ["s2fft"]  # for use_s2fft=True in to_s2grid / from_s2grid
 dev = [
   "plotly",
   "kaleido",
@@ -45,6 +50,7 @@ dev = [
   "optax",
   "tqdm",
   "pytest",
+  "packaging",
   "nox",
   "s2fft"
 ]
