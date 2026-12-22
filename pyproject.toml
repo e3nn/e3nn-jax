@@ -17,6 +17,7 @@ dependencies = [
   "jaxlib",
   "sympy",
   "numpy",
+  "scipy",
   "attrs",
 ]
 classifiers = [
