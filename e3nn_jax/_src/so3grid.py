@@ -229,6 +229,8 @@ class SO3Signal:
         # Choose the angle from the distribution conditioned on the axis.
         angle_rng, rng = jax.random.split(rng)
         theta_probs = self.grid_values[..., beta_idx, alpha_idx]
+        # Account for angle-dependency in Haar measure.
+        theta_probs = theta_probs * (1 - jnp.cos(self.grid_theta))
         assert theta_probs.shape == (*self.batch_dims, self.res_theta)
 
         # Avoid log(0) by replacing 0 with a small value.
