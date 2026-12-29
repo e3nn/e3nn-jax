@@ -48,6 +48,28 @@ def test_sampling(num_seeds: int = 10):
         assert jnp.allclose(R @ R.T, jnp.eye(3), atol=1e-6)
 
 
+def test_sampling_constant_signal_is_uniform(num_seeds: int = 10_000):
+    sig = SO3Signal.from_function(
+        lambda R: 1.0,
+        res_beta=40,
+        res_alpha=39,
+        res_theta=100,
+        quadrature="gausslegendre",
+    )
+    seeds = jax.random.split(jax.random.PRNGKey(0), num_seeds)
+    Rs = jax.vmap(sig.sample)(seeds)
+
+    # Uniform rotations send each axis in all directions equally, so their mean is zero.
+    # The standard deviation of each entry is 1 / sqrt(3 * num_seeds) = 0.006.
+    assert jnp.allclose(jnp.mean(Rs, axis=0), 0.0, atol=0.05)
+
+    # The rotation angle has density (1 - cos(angle)) / pi on [0, pi],
+    # so a fraction 1/2 - 1/pi = 0.18 of the angles is below 90 degrees.
+    # The standard deviation of this fraction is 0.004.
+    cos_angle = (jnp.trace(Rs, axis1=1, axis2=2) - 1) / 2
+    assert jnp.isclose(jnp.mean(cos_angle > 0), 1 / 2 - 1 / jnp.pi, atol=0.03)
+
+
 def test_multiplication_scalar():
     sig1 = SO3Signal.from_function(
         lambda R: jnp.trace(R @ R),
